@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /gs-admin-portal
+Disallow: /gs-admin-portal/
+Disallow: /api/admin
+Disallow: /api/leads
+Allow: /

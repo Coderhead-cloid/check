@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --apple-bg: #f5f5f7;
+  --apple-canvas: #fbfbfd;
+  --apple-ink: #1d1d1f;
+  --apple-muted: #6e6e73;
+  --apple-border: rgba(29, 29, 31, 0.085);
+  --apple-glass: rgba(255, 255, 255, 0.72);
+  --apple-glass-strong: rgba(255, 255, 255, 0.86);
+  --gs-blue: #1f4fd1;
+  --gs-blue-soft: rgba(31, 79, 209, 0.1);
+  --gs-orange: #c2410c;
+  --gs-orange-soft: rgba(194, 65, 12, 0.1);
+}
+
+html.dark {
+  --apple-bg: #09090b;
+  --apple-canvas: #111115;
+  --apple-ink: #f5f5f7;
+  --apple-muted: #a1a1aa;
+  --apple-border: rgba(255, 255, 255, 0.1);
+  --apple-glass: rgba(22, 22, 28, 0.72);
+  --apple-glass-strong: rgba(28, 28, 36, 0.86);
+  --gs-blue: #60a5fa;
+  --gs-blue-soft: rgba(96, 165, 250, 0.16);
+  --gs-orange: #fb923c;
+  --gs-orange-soft: rgba(251, 146, 60, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--apple-bg);
+    color: var(--apple-ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 15% 0%, rgba(31, 79, 209, 0.07), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 12%, rgba(194, 65, 12, 0.055), transparent 55%),
+      var(--apple-bg);
+    color: var(--apple-ink);
+    overflow-x: clip;
+    min-height: 100svh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  html.dark body {
+    background:
+      radial-gradient(ellipse 80% 50% at 15% 0%, rgba(59, 130, 246, 0.14), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 88% 12%, rgba(249, 115, 22, 0.1), transparent 55%),
+      var(--apple-bg);
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.03em;
+    color: var(--apple-ink);
+  }
+}
+
+/* Apple-inspired glassmorphism surfaces */
+.glass-nav {
+  background: rgba(251, 251, 253, 0.74);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 12px 36px -18px rgba(0, 0, 0, 0.14);
+}
+
+html.dark .glass-nav {
+  background: rgba(18, 18, 22, 0.74);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 16px 40px -18px rgba(0, 0, 0, 0.65);
+}
+
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 0 0 1px rgba(29, 29, 31, 0.045),
+    0 20px 50px -28px rgba(15, 23, 42, 0.18);
+  transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease;
+}
+
+html.dark .glass-card {
+  background: rgba(22, 22, 28, 0.72);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 24px 60px -28px rgba(0, 0, 0, 0.65);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(31, 79, 209, 0.22);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 0 0 1px rgba(31, 79, 209, 0.12),
+    0 28px 64px -26px rgba(31, 79, 209, 0.22);
+}
+
+html.dark .glass-card:hover {
+  background: rgba(28, 28, 36, 0.88);
+  border-color: rgba(96, 165, 250, 0.32);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 0 0 1px rgba(96, 165, 250, 0.18),
+    0 28px 64px -26px rgba(59, 130, 246, 0.28);
+}
+
+.glass-dark {
+  background: linear-gradient(145deg, #1d1d1f 0%, #0f172a 55%, #163ba3 100%);
+  color: #f5f5f7;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 32px 80px -30px rgba(15, 23, 42, 0.45);
+}
+
+/* Soft ambient glow blobs */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 3D Text Flip-Switch Slot */
+.flip-slot {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+  vertical-align: bottom;
+  perspective: 720px;
+  overflow: hidden;
+  padding: 0 0.12em 0.06em;
+  margin-inline: -0.06em;
+  transform-style: preserve-3d;
+}
+
+.flip-slot .flip-word {
+  grid-area: 1 / 1;
+  display: inline-block;
+  white-space: nowrap;
+  transform-origin: 50% 50% -0.45em;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Google Translate banner cleanup so the Apple glass navbar stays flush */
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+}
+
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+/* Subtle custom button sheen */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.32) 50%, transparent 78%);
+  transform: translateX(-125%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(125%);
+}
+
+/* Hide scrollbars cleanly for Apple-style horizontal side-scroll carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
