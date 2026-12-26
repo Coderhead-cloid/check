@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import countriesMap from 'react-country-flag-currency-picker/es/countries-currency'
+import countriesMap from '../data/countriesCurrency'
 
 const STORAGE_KEY = 'gswebit_country_preference'
 
