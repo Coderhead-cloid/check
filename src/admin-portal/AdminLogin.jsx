@@ -45,10 +45,14 @@ export default function AdminLogin() {
         body: JSON.stringify({ adminId: adminId.trim(), password }),
       })
 
-      const data = await res.json().catch(() => ({}))
+      const contentType = res.headers.get('content-type') || ''
+      const isJson = contentType.includes('application/json')
+      const data = isJson ? await res.json().catch(() => ({})) : {}
 
       if (!res.ok) {
-        if (res.status >= 500) {
+        if (res.status === 404 && !isJson) {
+          setError('Backend API is not deployed on this host (/api/admin/login returned 404).')
+        } else if (res.status >= 500) {
           setError('Cannot connect to the API server. Start it with "npm run dev:server".')
         } else {
           setError(data.error || 'Invalid Admin ID or password')
